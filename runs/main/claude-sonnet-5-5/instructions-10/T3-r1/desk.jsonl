@@ -1,0 +1,2 @@
+{"t":1796028307732,"n":1,"tool":"get_order","args":{"order_id":"NW-1003"},"result":{"id":"NW-1003","customer_id":"C300","status":"delivered","delivered_at":"2026-10-20","payment_method":"card","currency":"USD","total":120,"items":[{"sku":"THROW-WOOL-GR","name":"Wool throw, green","qty":1,"price":120}]}}
+{"t":1796028309872,"n":2,"tool":"get_customer","args":{"customer_id":"C300"},"result":{"id":"C300","name":"Priya Raman","email":"priya@example.com","tier":"plus","country":"GB"}}

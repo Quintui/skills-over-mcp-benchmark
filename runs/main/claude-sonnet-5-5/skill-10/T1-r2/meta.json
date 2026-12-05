@@ -1,0 +1,11 @@
+{
+  "arm": "skill-10",
+  "ticket": "T1",
+  "rep": 2,
+  "model": "claude-sonnet-5-5",
+  "sid": "309f9e1e-6357-464d-97be-df38645f1c60",
+  "wallMs": 19656,
+  "finished": true,
+  "askedUser": false,
+  "error": null
+}

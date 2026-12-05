@@ -1,0 +1,11 @@
+{
+  "name": "skills-over-mcp-benchmark",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Measuring skills over MCP in Claude Code: 357 scored runs on Sonnet 5.5 and Haiku 5.5",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "zod": "^4.6.7"
+  }
+}

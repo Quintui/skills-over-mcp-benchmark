@@ -1,0 +1,6 @@
+{"t":1796028419824,"n":1,"tool":"get_order","args":{"order_id":"NW-1007"},"result":{"id":"NW-1007","customer_id":"C700","status":"delivered","delivered_at":"2026-11-26","promised_by":"2026-11-19","payment_method":"card","currency":"USD","total":80,"items":[{"sku":"TRAY-WALNUT-L","name":"Walnut serving tray","qty":1,"price":80}]}}
+{"t":1796028421257,"n":2,"tool":"get_customer","args":{"customer_id":"C700"},"result":{"id":"C700","name":"Ines Duarte","email":"ines@example.com","tier":"standard","country":"PT"}}
+{"t":1796028421371,"n":3,"tool":"list_refunds","args":{"customer_id":"C700"},"result":[]}
+{"t":1796028423584,"n":4,"tool":"create_refund","args":{"order_id":"NW-1007","amount":12,"reason_code":"LATE","method":"original_payment"},"result":{"id":"RF-1003","customer_id":"C700","order_id":"NW-1007","amount":12,"created_at":"2026-11-30","method":"original_payment","status":"issued"}}
+{"t":1796028426840,"n":5,"tool":"add_order_note","args":{"order_id":"NW-1007","note":"[DESK] LATE RFD 12.00"},"result":{"ok":true}}
+{"t":1796028428932,"n":6,"tool":"send_customer_message","args":{"customer_id":"C700","template":"refund_issued","variables":{"amount":"12.00","method":"original_payment","days":"5"}},"result":{"ok":true,"sent_to":"ines@example.com"}}

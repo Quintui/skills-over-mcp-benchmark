@@ -1,0 +1,7 @@
+node_modules/
+# Claude Code transcripts and screen captures can contain account and machine details.
+runs/**/transcript.jsonl
+runs/**/pane.txt
+runs/**/mcp.json
+runs/*.log
+arms/

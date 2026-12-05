@@ -1,0 +1,3 @@
+{"t":1796028353460,"n":1,"tool":"get_order","args":{"order_id":"NW-1001"},"result":{"id":"NW-1001","customer_id":"C100","status":"delivered","delivered_at":"2026-11-21","payment_method":"card","currency":"USD","total":89,"items":[{"sku":"MUG-STONE-12","name":"Stoneware mug set","qty":1,"price":89}]}}
+{"t":1796028354818,"n":2,"tool":"get_customer","args":{"customer_id":"C100"},"result":{"id":"C100","name":"Maya Lindqvist","email":"maya@example.com","tier":"standard","country":"SE"}}
+{"t":1796028354946,"n":3,"tool":"list_refunds","args":{"customer_id":"C100"},"result":[]}

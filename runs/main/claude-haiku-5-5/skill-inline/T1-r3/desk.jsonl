@@ -1,0 +1,7 @@
+{"t":1796029135798,"n":1,"tool":"get_order","args":{"order_id":"NW-1001"},"result":{"id":"NW-1001","customer_id":"C100","status":"delivered","delivered_at":"2026-11-21","payment_method":"card","currency":"USD","total":89,"items":[{"sku":"MUG-STONE-12","name":"Stoneware mug set","qty":1,"price":89}]}}
+{"t":1796029137725,"n":2,"tool":"get_customer","args":{"customer_id":"C100"},"result":{"id":"C100","name":"Maya Lindqvist","email":"maya@example.com","tier":"standard","country":"SE"}}
+{"t":1796029137834,"n":3,"tool":"list_refunds","args":{"customer_id":"C100"},"result":[]}
+{"t":1796029140205,"n":4,"tool":"check_inventory","args":{"sku":"MUG-STONE-12"},"result":{"sku":"MUG-STONE-12","in_stock":14}}
+{"t":1796029141737,"n":5,"tool":"create_replacement","args":{"order_id":"NW-1001","sku":"MUG-STONE-12"},"result":{"replacement_order":"NW-1001-R","sku":"MUG-STONE-12","status":"queued"}}
+{"t":1796029146696,"n":6,"tool":"add_order_note","args":{"order_id":"NW-1001","note":"[DESK] DMG RPL 0.00"},"result":{"ok":true}}
+{"t":1796029148701,"n":7,"tool":"send_customer_message","args":{"customer_id":"C100","template":"replacement_sent","variables":{"item":"Stoneware mug set","keep_original":"yes"}},"result":{"ok":true,"sent_to":"maya@example.com"}}

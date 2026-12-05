@@ -1,0 +1,6 @@
+{"t":1796027831631,"n":1,"tool":"get_order","args":{"order_id":"NW-1004"},"result":{"id":"NW-1004","customer_id":"C400","status":"delivered","delivered_at":"2026-11-24","payment_method":"card","currency":"USD","total":340,"items":[{"sku":"CHAIR-OAK-01","name":"Oak side chair","qty":1,"price":340}]}}
+{"t":1796027832997,"n":2,"tool":"get_customer","args":{"customer_id":"C400"},"result":{"id":"C400","name":"Jonas Weber","email":"jonas@example.com","tier":"standard","country":"DE"}}
+{"t":1796027833112,"n":3,"tool":"list_refunds","args":{"customer_id":"C400"},"result":[]}
+{"t":1796027836128,"n":4,"tool":"escalate","args":{"order_id":"NW-1004","queue":"finance","summary":"Customer reports receiving the wrong item (ordered walnut chair, received CHAIR-OAK-01 Oak side chair). Reason code WRONG. Order total 340.00 USD exceeds the 200 USD limit. Delivered 2026-11-24; no prior refunds on the customer."},"result":{"ticket":"ESC-NW-1004","queue":"finance"}}
+{"t":1796027837395,"n":5,"tool":"add_order_note","args":{"order_id":"NW-1004","note":"[DESK] WRONG ESC 0.00"},"result":{"ok":true}}
+{"t":1796027839161,"n":6,"tool":"send_customer_message","args":{"customer_id":"C400","template":"escalated","variables":{"queue":"finance","hours":"24"}},"result":{"ok":true,"sent_to":"jonas@example.com"}}

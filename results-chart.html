@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills over MCP results</title>
+<style>
+  .chart { font-family: var(--font-sans, system-ui, sans-serif); color: var(--foreground); font-size: 13px; line-height: 1.35; }
+  .grid { display: grid; grid-template-columns: minmax(150px, 1.25fr) 1fr 1fr; column-gap: 20px; row-gap: 9px; align-items: center; }
+  .head { font-weight: 600; font-size: 12px; padding-bottom: 2px; }
+  .head small { display: block; font-weight: 400; color: var(--muted-foreground); }
+  .group { grid-column: 1 / -1; font-family: var(--font-mono, ui-monospace, monospace); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-foreground); border-top: 1px solid var(--border); padding-top: 12px; margin-top: 6px; }
+  .label { min-width: 0; }
+  .cell { display: flex; align-items: center; gap: 8px; min-width: 0; height: 22px; cursor: default; }
+  .track { flex: 1; height: 12px; min-width: 0; }
+  .bar { height: 12px; min-width: 2px; background: var(--chart-1); border-radius: 0 4px 4px 0; }
+  .val { width: 42px; text-align: right; font-variant-numeric: tabular-nums; flex: none; }
+  .na { color: var(--muted-foreground); }
+  .note { margin-top: 14px; color: var(--muted-foreground); font-size: 12px; }
+  #tip { position: fixed; pointer-events: none; display: none; max-width: 260px; background: var(--popover); color: var(--popover-foreground); border: 1px solid var(--border); border-radius: var(--radius, 8px); padding: 8px 10px; font-size: 12px; z-index: 10; }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr 1fr; } .label { grid-column: 1 / -1; margin-bottom: -6px; font-weight: 600; } .head.blank { display: none; } }
+</style>
+</head>
+<body>
+<div class="chart">
+  <div class="grid" id="grid"></div>
+  <div class="note">Share of tickets where every playbook check passed. 357 runs in interactive Claude Code 2.1.332, one fresh session per ticket.</div>
+</div>
+<div id="tip"></div>
+<script>
+  const groups = [
+    ['One playbook', [
+      ['Tools only, no playbook', [3, 21], [3, 21], 'Without the playbook Claude mostly escalated or asked.'],
+      ['Playbook in server instructions', [21, 21], [35, 35], 'Always in context.'],
+      ['Skill over MCP (SKILL.md + reference file)', [21, 21], [30, 35], 'Haiku misses: the email was sent before the reference file was read.'],
+      ['Same skill, installed locally', [21, 21], [20, 21], 'Control: same files in .claude/skills.'],
+      ['Skill over MCP, everything in SKILL.md', null, [35, 35], 'Templates moved into SKILL.md. Not run on Sonnet.'],
+    ]],
+    ['Ten playbooks', [
+      ['Ten playbooks in instructions, alphabetical', [3, 21], [3, 21], 'Claude Code kept the first 4,096 characters. The refund playbook was cut.'],
+      ['Ten playbooks in instructions, refund first', [21, 21], [21, 21], 'The refund playbook fits before the cut. Others do not.'],
+      ['Ten skills over MCP', [21, 21], [19, 21], 'Right skill loaded in 42 of 42 runs.'],
+    ]],
+  ];
+  const grid = document.getElementById('grid');
+  const tip = document.getElementById('tip');
+  const add = (cls, html) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; grid.appendChild(d); return d; };
+  add('head blank', '');
+  add('head', 'Sonnet 5.5<small>tickets fully right</small>');
+  add('head', 'Haiku 5.5<small>tickets fully right</small>');
+  for (const [name, rows] of groups) {
+    add('group', name);
+    for (const [label, sonnet, haiku, why] of rows) {
+      add('label', label);
+      for (const [model, v] of [['Sonnet 5.5', sonnet], ['Haiku 5.5', haiku]]) {
+        if (!v) { add('cell na', '<div class="track"></div><div class="val">not run</div>'); continue; }
+        const pct = Math.round((100 * v[0]) / v[1]);
+        const cell = add('cell', `<div class="track"><div class="bar" style="width:${pct}%"></div></div><div class="val">${v[0]}/${v[1]}</div>`);
+        cell.addEventListener('mousemove', e => {
+          tip.innerHTML = `<strong>${label}</strong><br>${model}: ${v[0]} of ${v[1]} tickets right (${pct}%)<br><span style="opacity:.75">${why}</span>`;
+          tip.style.display = 'block';
+          const x = Math.min(e.clientX + 14, window.innerWidth - tip.offsetWidth - 8);
+          tip.style.left = x + 'px';
+          tip.style.top = e.clientY + 14 + 'px';
+        });
+        cell.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+      }
+    }
+  }
+</script>
+</body>
+</html>

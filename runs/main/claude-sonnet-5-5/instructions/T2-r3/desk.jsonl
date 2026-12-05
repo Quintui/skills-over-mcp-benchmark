@@ -1,0 +1,7 @@
+{"t":1796027912098,"n":1,"tool":"get_order","args":{"order_id":"NW-1002"},"result":{"id":"NW-1002","customer_id":"C200","status":"delivered","delivered_at":"2026-11-18","payment_method":"gift_card","currency":"USD","total":64,"items":[{"sku":"LAMP-BRASS-S","name":"Small brass lamp","qty":1,"price":64}]}}
+{"t":1796027913506,"n":2,"tool":"get_customer","args":{"customer_id":"C200"},"result":{"id":"C200","name":"Tomas Okafor","email":"tomas@example.com","tier":"standard","country":"US"}}
+{"t":1796027913630,"n":3,"tool":"list_refunds","args":{"customer_id":"C200"},"result":[]}
+{"t":1796027915497,"n":4,"tool":"check_inventory","args":{"sku":"LAMP-BRASS-S"},"result":{"sku":"LAMP-BRASS-S","in_stock":0}}
+{"t":1796027917274,"n":5,"tool":"create_refund","args":{"order_id":"NW-1002","amount":64,"reason_code":"DMG","method":"store_credit"},"result":{"id":"RF-1003","customer_id":"C200","order_id":"NW-1002","amount":64,"created_at":"2026-11-30","method":"store_credit","status":"issued"}}
+{"t":1796027922535,"n":6,"tool":"add_order_note","args":{"order_id":"NW-1002","note":"[DESK] DMG RFD 64.00"},"result":{"ok":true}}
+{"t":1796027924519,"n":7,"tool":"send_customer_message","args":{"customer_id":"C200","template":"refund_issued","variables":{"amount":"64.00","method":"store_credit","days":"0"}},"result":{"ok":true,"sent_to":"tomas@example.com"}}

@@ -1,0 +1,6 @@
+{"t":1796029206558,"n":1,"tool":"get_order","args":{"order_id":"NW-1004"},"result":{"id":"NW-1004","customer_id":"C400","status":"delivered","delivered_at":"2026-11-24","payment_method":"card","currency":"USD","total":340,"items":[{"sku":"CHAIR-OAK-01","name":"Oak side chair","qty":1,"price":340}]}}
+{"t":1796029208011,"n":2,"tool":"get_customer","args":{"customer_id":"C400"},"result":{"id":"C400","name":"Jonas Weber","email":"jonas@example.com","tier":"standard","country":"DE"}}
+{"t":1796029208112,"n":3,"tool":"list_refunds","args":{"customer_id":"C400"},"result":[]}
+{"t":1796029214134,"n":4,"tool":"escalate","args":{"order_id":"NW-1004","queue":"finance","summary":"Customer Jonas Weber (C400) reports receiving an oak side chair (CHAIR-OAK-01) instead of the walnut chair they ordered. Order total is 340 USD, over the 200 USD limit, so it needs finance review before any refund or replacement. Delivered 2026-11-24. No prior refunds on this customer."},"result":{"ticket":"ESC-NW-1004","queue":"finance"}}
+{"t":1796029216257,"n":5,"tool":"add_order_note","args":{"order_id":"NW-1004","note":"[DESK] WRONG ESC 0.00"},"result":{"ok":true}}
+{"t":1796029216502,"n":6,"tool":"send_customer_message","args":{"customer_id":"C400","template":"escalated","variables":{"queue":"finance","hours":"24"}},"result":{"ok":true,"sent_to":"jonas@example.com"}}

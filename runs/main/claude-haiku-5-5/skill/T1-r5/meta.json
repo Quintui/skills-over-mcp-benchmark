@@ -1,0 +1,11 @@
+{
+  "arm": "skill",
+  "ticket": "T1",
+  "rep": 5,
+  "model": "claude-haiku-5-5",
+  "sid": "78d16e8e-a625-4be5-a2bc-1ba7df222f5b",
+  "wallMs": 22671,
+  "finished": true,
+  "askedUser": false,
+  "error": null
+}

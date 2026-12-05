@@ -1,0 +1,10 @@
+{
+  "arm": "local-skill",
+  "ticket": "T5",
+  "rep": 1,
+  "model": "claude-sonnet-5-5",
+  "sid": "ac7ec8fc-f595-4cc1-b0b0-8ff7afc13505",
+  "wallMs": 15556,
+  "finished": true,
+  "error": null
+}

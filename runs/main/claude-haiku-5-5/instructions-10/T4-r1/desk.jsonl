@@ -1,0 +1,2 @@
+{"t":1796028605735,"n":1,"tool":"get_order","args":{"order_id":"NW-1004"},"result":{"id":"NW-1004","customer_id":"C400","status":"delivered","delivered_at":"2026-11-24","payment_method":"card","currency":"USD","total":340,"items":[{"sku":"CHAIR-OAK-01","name":"Oak side chair","qty":1,"price":340}]}}
+{"t":1796028608143,"n":2,"tool":"get_customer","args":{"customer_id":"C400"},"result":{"id":"C400","name":"Jonas Weber","email":"jonas@example.com","tier":"standard","country":"DE"}}

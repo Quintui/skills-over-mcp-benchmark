@@ -1,0 +1,2 @@
+{"t":1796029222454,"n":1,"tool":"get_order","args":{"order_id":"NW-1006"},"result":{"id":"NW-1006","customer_id":"C600","status":"in_transit","delivered_at":null,"shipped_at":"2026-11-27","carrier":"UPS","tracking":"1Z999AA10123456784","eta":"2026-12-02","payment_method":"card","currency":"USD","total":58,"items":[{"sku":"PLANTER-CER-M","name":"Ceramic planter, medium","qty":1,"price":58}]}}
+{"t":1796029224204,"n":2,"tool":"get_customer","args":{"customer_id":"C600"},"result":{"id":"C600","name":"Sam Whitfield","email":"sam@example.com","tier":"standard","country":"US"}}

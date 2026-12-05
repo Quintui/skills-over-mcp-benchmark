@@ -1,0 +1,3 @@
+{"t":1796029017161,"n":1,"tool":"get_order","args":{"order_id":"NW-1007"},"result":{"id":"NW-1007","customer_id":"C700","status":"delivered","delivered_at":"2026-11-26","promised_by":"2026-11-19","payment_method":"card","currency":"USD","total":80,"items":[{"sku":"TRAY-WALNUT-L","name":"Walnut serving tray","qty":1,"price":80}]}}
+{"t":1796029018779,"n":2,"tool":"get_customer","args":{"customer_id":"C700"},"result":{"id":"C700","name":"Ines Duarte","email":"ines@example.com","tier":"standard","country":"PT"}}
+{"t":1796029025380,"n":3,"tool":"list_refunds","args":{"customer_id":"C700"},"result":[]}

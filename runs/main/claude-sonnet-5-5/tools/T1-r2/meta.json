@@ -1,0 +1,10 @@
+{
+  "arm": "tools",
+  "ticket": "T1",
+  "rep": 2,
+  "model": "claude-sonnet-5-5",
+  "sid": "865b78f9-37aa-465f-8649-552e89df93d4",
+  "wallMs": 301050,
+  "finished": false,
+  "error": "turn did not finish"
+}

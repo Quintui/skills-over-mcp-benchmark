@@ -1,0 +1,11 @@
+{
+  "arm": "instructions-10",
+  "ticket": "T3",
+  "rep": 2,
+  "model": "claude-haiku-5-5",
+  "sid": "87c7a78b-7fb7-479f-aafc-63df4fa506f4",
+  "wallMs": 16617,
+  "finished": true,
+  "askedUser": false,
+  "error": null
+}

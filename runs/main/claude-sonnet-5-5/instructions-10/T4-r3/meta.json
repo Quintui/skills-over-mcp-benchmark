@@ -1,0 +1,11 @@
+{
+  "arm": "instructions-10",
+  "ticket": "T4",
+  "rep": 3,
+  "model": "claude-sonnet-5-5",
+  "sid": "f3e4e607-8e3b-4852-ae47-8eee40bcc2e1",
+  "wallMs": 12602,
+  "finished": true,
+  "askedUser": false,
+  "error": null
+}
